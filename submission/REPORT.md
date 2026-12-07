@@ -6,7 +6,7 @@ Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xe
 Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: [điền, hoặc "không"]
 
 ## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+Chỉ quyết định cuối của mỗi dòng (khối `<tool_call>…</tool_call><|im_end|>`, 37/1194 token ≈ 3.1% ở dòng mẫu) mang loss. System prompt, luật, lời người dùng và tool result bị mask vì đó là context hoặc lời của thế giới; train lên tool result sẽ dạy model tự bịa observation. Mode `everything` tính 100% token nên loãng tín hiệu và dạy sai.
 
 ## 2 · Train
 Config: [điền r, α, target modules, lr, epochs] · rows: [số] · thời gian: [số] phút.
