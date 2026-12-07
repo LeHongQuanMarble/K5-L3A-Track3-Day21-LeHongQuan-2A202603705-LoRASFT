@@ -1,0 +1,38 @@
+{
+ "track": "free",
+ "data": "examples/free/orders.jsonl",
+ "split": {
+  "train": 210,
+  "dev": 30,
+  "dir": "data/custom",
+  "by": "group"
+ },
+ "mask": "last",
+ "examples": 210,
+ "rows": 210,
+ "tokens": {
+  "n": 210,
+  "p50": 121,
+  "p95": 127,
+  "max": 130
+ },
+ "supervised_share": 0.3084,
+ "skipped": 0,
+ "bench": {
+  "spec": "data/custom/dev.jsonl",
+  "items": 30,
+  "scorers": [
+   "json"
+  ],
+  "episode": false
+ },
+ "overlap": {
+  "items": 30,
+  "exact": 0,
+  "near": 0,
+  "same_group": 0,
+  "examples": []
+ },
+ "row_shown": "ord-0000",
+ "supervised_text": "{\"san_pham\": \"giày chạy\", \"so_luong\": 4, \"tinh\": \"Hải Phòng\", \"giao_nhanh\": false}<|im_end|>"
+}
