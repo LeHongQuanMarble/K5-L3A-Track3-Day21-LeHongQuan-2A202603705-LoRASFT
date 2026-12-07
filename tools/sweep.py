@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Bonus: micro-sweep rank x learning rate, mỗi lần đổi MỘT thứ so với tâm (r=16, lr=2e-4, alpha=32).
 
-    python tools/sweep.py                 # train + chấm 4 cấu hình mới, ghi results/sweep/*.json và results/sweep.md
+    python tools/sweep.py                 # train + chấm tâm và 4 cấu hình mới, ghi results/sweep/*.json và results/sweep.md
     python tools/sweep.py --eval-one adapters/sweep-r4 results/sweep/r4.json   # (nội bộ) chấm một adapter
 
-Tâm (r=16, lr=2e-4) lấy lại từ run chính (results/adapted-custom-zero.json), không train lại.
+Tâm (r=16, lr=2e-4) được train lại cùng máy với 4 cấu hình kia để so sánh công bằng; dòng tham chiếu từ run chính
+(Colab GPU, results/adapted-custom-zero.json) giữ ở đầu bảng.
 Chấm giống bước 3: cùng dev (data/custom/dev.jsonl), scorer json, k=3, T=0.7, adapted zero-shot.
 Mỗi bước train/chấm chạy ở một process riêng để không giữ VRAM.
 """
@@ -20,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 BENCH, TRAIN, MODEL, SCORER, K = "data/custom/dev.jsonl", "data/custom/train.jsonl", "Qwen/Qwen3-0.6B", "json", 3
 # (tên, r, lr): đổi rank ở lr 2e-4, đổi lr ở r=16; alpha giữ 32 nên alpha/r đổi theo r
-CONFIGS = [("r4", 4, 2e-4), ("r64", 64, 2e-4), ("lr5e-5", 16, 5e-5), ("lr5e-4", 16, 5e-4)]
+CONFIGS = [("tam", 16, 2e-4), ("r4", 4, 2e-4), ("r64", 64, 2e-4), ("lr5e-5", 16, 5e-5), ("lr5e-4", 16, 5e-4)]
 
 
 def eval_one(adapter: str, out: str):
@@ -46,7 +47,7 @@ def main():
     py = sys.executable
     rows = []
     centre = json.loads((ROOT / "results" / "adapted-custom-zero.json").read_text(encoding="utf-8"))
-    rows.append({"name": "tâm", "r": 16, "lr": 2e-4, "params": 10092544, "train_min": 1.1,
+    rows.append({"name": "tâm (Colab GPU, run chính)", "r": 16, "lr": 2e-4, "params": 10092544, "train_min": 1.1,
                  "pass_k": centre["pass_k"], "mean_score": centre.get("mean_score"),
                  "tok": centre["tokens_per_solved"], "src": "run chính (không train lại)"})
     for name, r, lr in CONFIGS:
