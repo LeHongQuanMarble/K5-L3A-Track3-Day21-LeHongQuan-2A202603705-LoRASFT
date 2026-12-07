@@ -32,6 +32,20 @@ Base zero-shot chỉ đạt 0.03 nên baseline mạnh nhất là few-shot (0.87)
 
 Export không làm mất pass^k ở cả ba mức nén (pass^1 còn nhỉnh lên 0,944–0,956 so với 0,933 ở HF, trong khoảng nhiễu của 30 item). Chat template nằm trong GGUF (`template_in_gguf: true`) và cùng task IDs được chấm lại.
 
+## Bonus · micro-sweep rank × learning rate
+Mỗi lần đổi một thứ so với tâm (r=16, lr=2e-4); α giữ 32 nên α/r đổi theo r. Cùng 30 item dev, scorer json, k=3, T=0.7, adapted zero-shot (`tools/sweep.py`, kết quả ở `results/sweep/`, `results/sweep.md`). Chạy trên CPU local (train 5,5–6,1 phút mỗi cấu hình, nên không so được thời gian với 1,1 phút của run chính trên Colab GPU).
+
+| cấu hình | r | lr | tham số train | pass^k | pass^1 | tokens/solved |
+|---|---|---|---|---|---|---|
+| tâm, Colab GPU (run chính) | 16 | 2e-4 | 10,09 triệu | 0.93 | 0.93 | 129 |
+| tâm, train lại trên CPU | 16 | 2e-4 | 10,09 triệu | 0.93 | 0.93 | 129 |
+| r4 | 4 | 2e-4 | 2,52 triệu | 0.93 | 0.93 | 129 |
+| r64 | 64 | 2e-4 | 40,37 triệu | 0.93 | 0.96 | 126 |
+| lr 5e-5 | 16 | 5e-5 | 10,09 triệu | 0.90 | 0.94 | 127 |
+| lr 5e-4 | 16 | 5e-4 | 10,09 triệu | 0.93 | 0.96 | 126 |
+
+Đọc kết quả: train lại tâm trên CPU ra đúng 0.93 / 129 như Colab nên phép đo lặp lại được. Trên bài đơn giản này, rank 4 (2,5 triệu tham số) đã đạt pass^k bằng rank 16 và 64; chỉ lr 5e-5 thấp hơn ở pass^k (0.90, hụt 1 item) dù pass^1 vẫn 0.94; có thể do 1 epoch (27 bước) với lr nhỏ học chưa đủ, nhưng nhóm chưa kiểm chứng điều này. Các chênh lệch rất nhỏ: một item dev là 0,033 pass^k và một lượt chấm là 0,011 pass^1, tương ứng 1 item và 1–2 lượt. Chỉ có một seed, nên nhóm không kết luận r64 hay lr 5e-4 tốt hơn tâm, chỉ kết luận không cần rank lớn hay lr lớn cho bài này.
+
 ## 5 · Điều chúng tôi chưa chắc
 - Chỉ 30 item dev và k = 3, một seed: khác biệt 0.87 so với 0.93 là 2 item, chưa đủ để nói chắc adapter hơn base.
 - Dữ liệu và benchmark cùng sinh từ một bộ mẫu câu tổng hợp; tách theo group chỉ đảm bảo không trùng mẫu, còn tin nhắn thật sẽ khác nhiều.

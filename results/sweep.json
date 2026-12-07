@@ -1,0 +1,68 @@
+[
+ {
+  "name": "tâm (Colab GPU, run chính)",
+  "r": 16,
+  "lr": 0.0002,
+  "params": 10092544,
+  "train_min": 1.1,
+  "pass_k": 0.9333,
+  "mean_score": 0.9333,
+  "tok": 129,
+  "src": "run chính (không train lại)"
+ },
+ {
+  "name": "tam",
+  "r": 16,
+  "lr": 0.0002,
+  "params": 10092544,
+  "train_min": 5.9,
+  "pass_k": 0.9333,
+  "mean_score": 0.9333,
+  "tok": 129,
+  "src": "live"
+ },
+ {
+  "name": "r4",
+  "r": 4,
+  "lr": 0.0002,
+  "params": 2523136,
+  "train_min": 5.5,
+  "pass_k": 0.9333,
+  "mean_score": 0.9333,
+  "tok": 129,
+  "src": "live"
+ },
+ {
+  "name": "r64",
+  "r": 64,
+  "lr": 0.0002,
+  "params": 40370176,
+  "train_min": 6.1,
+  "pass_k": 0.9333,
+  "mean_score": 0.9556,
+  "tok": 126,
+  "src": "live"
+ },
+ {
+  "name": "lr5e-5",
+  "r": 16,
+  "lr": 5e-05,
+  "params": 10092544,
+  "train_min": 5.9,
+  "pass_k": 0.9,
+  "mean_score": 0.9444,
+  "tok": 127,
+  "src": "live"
+ },
+ {
+  "name": "lr5e-4",
+  "r": 16,
+  "lr": 0.0005,
+  "params": 10092544,
+  "train_min": 6.1,
+  "pass_k": 0.9333,
+  "mean_score": 0.9556,
+  "tok": 126,
+  "src": "live"
+ }
+]
