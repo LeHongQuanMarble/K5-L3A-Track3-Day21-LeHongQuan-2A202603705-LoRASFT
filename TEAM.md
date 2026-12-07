@@ -4,7 +4,7 @@ Tên nhóm: LeHongQuan-2A202603705 · Lớp: L3A · Repo: K5-L3A-Track3-Day21-Le
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Lê Hồng Quân (trưởng nhóm) | 2A202603705 | Làm toàn bộ: dữ liệu, train, đánh giá, export, báo cáo | chưa |
+| 1 | Lê Hồng Quân (trưởng nhóm) | 2A202603705 | Làm toàn bộ: dữ liệu, train, đánh giá, export, báo cáo | có |
 
 # Cá nhân
 
